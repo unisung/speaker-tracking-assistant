@@ -1,0 +1,7 @@
+session,build,audio_clock,duration_sec,audio_callbacks_or_fallbacks,audio_gaps,utterances,transcript_rows,assigned_rows,latency_p50_sec,latency_p95_sec,vision_fps
+2026-12-10 13:11,v5,no_adc,330.8,16488,16487,0,0,0,,,14.9
+2026-12-10 13:20,v5,no_adc,51.0,2494,2492,0,0,0,,,15.0
+2026-12-10 13:38,v6,no_adc,407.0,20298,0,102,97,65,2.15,9.99,15.3
+2026-12-10 15:21,v6,no_adc,350.1,17450,0,107,101,55,1.66,9.92,15.0
+2026-12-11 14:31,v6,no_adc,406.0,20246,0,122,101,55,1.54,4.24,14.3
+2026-12-11 14:38,v6,no_adc,613.4,30618,0,195,250,103,1.68,5.45,15.0

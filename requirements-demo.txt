@@ -1,0 +1,7 @@
+# 오프라인 데모·테스트 전용 (카메라, 마이크, GPU, PyTorch 불필요)
+numpy>=1.26.4
+scipy>=1.15
+webrtcvad-wheels==2.0.14
+Pillow>=10.4
+opencv-python-headless>=4.10
+pytest>=8

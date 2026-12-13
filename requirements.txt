@@ -1,0 +1,8 @@
+numpy>=1.26.4,<2.3
+scipy==1.15.3
+numba==0.61.2
+sounddevice==0.5.2
+webrtcvad-wheels==2.0.14
+python_speech_features==0.6
+Pillow>=10.4,<13
+openai-whisper==20250625

@@ -1,0 +1,7 @@
+.git
+speaker_env
+output
+cache
+**/.git
+**/__pycache__
+*.ipynb

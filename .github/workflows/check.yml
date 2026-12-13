@@ -1,0 +1,59 @@
+name: 제출 점검
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # Actions 탭에서 직접 실행
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"      # Windows 실행기에서도 한글 출력
+
+jobs:
+  submission:
+    name: 과제 요건 점검
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 제출 요건 확인
+        env:
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: python tools/check_submission.py
+
+  demo:
+    name: 샘플 실행 (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.10" }
+          - { os: windows-latest, python: "3.12" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-demo.txt
+      - name: 한글 글꼴 설치
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-nanum
+      - name: 의존성 설치
+        run: python -m pip install -r requirements-demo.txt
+      - name: 자동 테스트
+        run: python -m pytest -q
+      - name: 4인 대화 샘플 실행
+        run: python demo/offline_demo.py
+      - name: 실행 보고서 저장
+        uses: actions/upload-artifact@v7
+        with:
+          name: demo-report-${{ runner.os }}
+          path: output/demo/
+          if-no-files-found: error
