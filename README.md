@@ -112,7 +112,7 @@ Linux와 macOS에서는 `.venv/bin/python`을 사용합니다. 실행 후 `outpu
 
 ## 4. Windows PC에서 실행
 
-Windows 10/11, Python 3.10 x64, Git, NVIDIA GPU를 사용합니다. 개발 PC의 GPU는 GTX 1650 4GB입니다.
+Windows 10/11, Python 3.10 x64, Git, NVIDIA GPU를 사용합니다. 개발 PC는 i7 데스크탑이고 GPU는 RTX 4060입니다.
 
 ```powershell
 py -3.10 -m venv speaker_env
